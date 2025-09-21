@@ -1,4 +1,3 @@
-# Існуючі виводи (БЕЗ ЗМІН)
 output "s3_bucket_name" {
   description = "S3 bucket name for Terraform state"
   value       = module.s3_backend.bucket_name
@@ -65,6 +64,23 @@ output "argocd_admin_password" {
 output "postgres_db_endpoint" {
   description = "PostgreSQL database endpoint for Django"
   value       = module.rds_postgres.db_endpoint
+}
+
+# Monitoring outputs
+output "prometheus_url" {
+  description = "Prometheus server URL"
+  value       = module.monitoring.prometheus_url
+}
+
+output "grafana_url" {
+  description = "Grafana dashboard URL"  
+  value       = module.monitoring.grafana_url
+}
+
+output "grafana_admin_password" {
+  description = "Grafana admin password"
+  value       = module.monitoring.grafana_admin_password
+  sensitive   = true
 }
 
 output "postgres_db_port" {
